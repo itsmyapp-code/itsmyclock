@@ -32,6 +32,32 @@
   .transform-style-3d {
     transform-style: preserve-3d;
   }
+  .wood-casing {
+    background-color: #5c3516;
+    background-image: 
+      repeating-linear-gradient(
+        -3deg,
+        rgba(0, 0, 0, 0.08),
+        rgba(0, 0, 0, 0.08) 1px,
+        transparent 1px,
+        transparent 5px
+      ),
+      repeating-linear-gradient(
+        87deg,
+        rgba(255, 255, 255, 0.03),
+        rgba(255, 255, 255, 0.03) 2px,
+        transparent 2px,
+        transparent 8px
+      ),
+      linear-gradient(to bottom, #8a5028 0%, #3e1f0b 100%);
+    border-bottom: 12px solid #211004;
+    border-right: 6px solid #2e1606;
+    border-left: 1px solid #b06938;
+    border-top: 1px solid #c27b46;
+    box-shadow: 
+      inset 0 0 30px rgba(0,0,0,0.6),
+      0 20px 50px rgba(0,0,0,0.4);
+  }
 }
 
 body {

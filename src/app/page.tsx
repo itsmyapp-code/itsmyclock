@@ -156,27 +156,32 @@ export default function Home() {
       {/* The Physical Clock Body */}
       <div className="relative w-full max-w-2xl group flex flex-col mt-6">
         
-        {/* Settings Cog */}
-        <button 
-          onClick={() => setIsSettingsOpen(true)}
-          className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 z-20 p-2 sm:p-3 bg-[#e0dcd5] hover:bg-white border border-gray-300 rounded-full text-gray-500 hover:text-gray-800 transition-all shadow-md hover:rotate-90 duration-300"
-          aria-label="Settings"
-        >
-          <Settings size={20} />
-        </button>
-
         {/* Outer Casing */}
-        <div className="relative w-full bg-gradient-to-b from-[#2a1d15] to-[#120c08] rounded-xl sm:rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] border-b-[8px] border-[#0a0604] border-r-[4px] outline outline-1 outline-black/10 p-3 sm:p-6 md:p-8">
+        <div className="relative w-full wood-casing rounded-xl sm:rounded-2xl p-3 sm:p-6 md:p-8">
           
-          <div className="flex flex-col md:flex-row items-center justify-between gap-2 mb-4">
-            <div className="text-[#a09080] uppercase tracking-[0.2em] text-[10px] sm:text-xs font-bold opacity-80">
+          {/* Hardware Header / Branding */}
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <div className="text-[#e8b688] uppercase tracking-[0.2em] text-[10px] sm:text-xs font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
               ITS MY CLOCK
             </div>
-            {!isFinished && (
-              <div className="text-[#a09080] uppercase tracking-widest text-[8px] sm:text-[10px] bg-black/40 px-2 py-1 rounded-md border border-white/5 shadow-inner">
-                TO: {format(targetDateObj, "dd/MM/yyyy, HH:mm")}
-              </div>
-            )}
+            
+            <div className="flex items-center gap-2 sm:gap-3">
+              {!isFinished && (
+                <div className="text-[#a09080] uppercase tracking-widest text-[8px] sm:text-[10px] bg-black/60 px-2 py-1 rounded border-b border-white/10 shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)]">
+                  TO: {format(targetDateObj, "dd/MM/yyyy, HH:mm")}
+                </div>
+              )}
+              
+              {/* Inset Hardware Settings Button */}
+              <button 
+                onClick={() => setIsSettingsOpen(true)}
+                className="flex items-center justify-center p-1.5 sm:p-2 bg-[#1a0c05] hover:bg-[#2b1408] border border-t-black border-l-black border-r-white/10 border-b-white/10 rounded shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)] text-[#a09080] hover:text-white transition-all active:shadow-[inset_0_4px_8px_rgba(0,0,0,1)] active:scale-95 group"
+                aria-label="Clock Settings"
+                title="Configure Time & Style"
+              >
+                <Settings size={14} className="sm:w-4 sm:h-4 group-hover:rotate-90 transition-transform duration-300" />
+              </button>
+            </div>
           </div>
 
           {/* Inner Display Screen Area */}
