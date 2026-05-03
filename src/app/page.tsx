@@ -157,17 +157,17 @@ export default function Home() {
       <div className="relative w-full max-w-2xl group flex flex-col mt-6">
         
         {/* Outer Casing */}
-        <div className="relative w-full wood-casing rounded-xl sm:rounded-2xl p-3 sm:p-6 md:p-8">
+        <div className="relative w-full wood-casing rounded-xl sm:rounded-2xl p-2 sm:p-4 md:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.4)]">
           
           {/* Hardware Header / Branding */}
-          <div className="flex items-center justify-between gap-2 mb-4">
-            <div className="text-[#e8b688] uppercase tracking-[0.2em] text-[10px] sm:text-xs font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+          <div className="flex items-center justify-between gap-1 mb-2 sm:mb-4">
+            <div className="text-[#e8b688] uppercase tracking-[0.2em] text-[8px] sm:text-xs font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
               ITS MY CLOCK
             </div>
             
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-3">
               {!isFinished && (
-                <div className="text-[#a09080] uppercase tracking-widest text-[8px] sm:text-[10px] bg-black/60 px-2 py-1 rounded border-b border-white/10 shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)]">
+                <div className="text-[#a09080] uppercase tracking-widest text-[7px] sm:text-[10px] bg-black/60 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded border-b border-white/10 shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)] whitespace-nowrap">
                   TO: {format(targetDateObj, "dd/MM/yyyy, HH:mm")}
                 </div>
               )}
@@ -175,38 +175,38 @@ export default function Home() {
               {/* Inset Hardware Settings Button */}
               <button 
                 onClick={() => setIsSettingsOpen(true)}
-                className="flex items-center justify-center p-1.5 sm:p-2 bg-[#1a0c05] hover:bg-[#2b1408] border border-t-black border-l-black border-r-white/10 border-b-white/10 rounded shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)] text-[#a09080] hover:text-white transition-all active:shadow-[inset_0_4px_8px_rgba(0,0,0,1)] active:scale-95 group"
+                className="flex items-center justify-center p-1 sm:p-2 bg-[#1a0c05] hover:bg-[#2b1408] border border-t-black border-l-black border-r-white/10 border-b-white/10 rounded shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)] text-[#a09080] hover:text-white transition-all active:shadow-[inset_0_4px_8px_rgba(0,0,0,1)] active:scale-95 group"
                 aria-label="Clock Settings"
                 title="Configure Time & Style"
               >
-                <Settings size={14} className="sm:w-4 sm:h-4 group-hover:rotate-90 transition-transform duration-300" />
+                <Settings size={12} className="sm:w-4 sm:h-4 group-hover:rotate-90 transition-transform duration-300" />
               </button>
             </div>
           </div>
 
           {/* Inner Display Screen Area */}
-          <div className="relative bg-[#050000] p-3 sm:p-5 md:p-6 rounded-lg sm:rounded-xl border-4 sm:border-8 border-[#0a0a0a] shadow-[inset_0_0_20px_rgba(0,0,0,1)] overflow-hidden">
+          <div className="relative bg-[#050000] p-2 sm:p-4 md:p-5 rounded-lg sm:rounded-xl border-[3px] sm:border-8 border-[#0a0a0a] shadow-[inset_0_0_15px_rgba(0,0,0,1)] overflow-hidden">
             {/* Screen Glass Reflection */}
             <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-transparent pointer-events-none z-30" />
             
             {isFinished ? (
-              <div className="flex flex-col items-center justify-center h-full py-8 sm:py-12 gap-8">
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#ff2a2a] tracking-widest drop-shadow-[0_0_15px_rgba(255,42,42,0.8)] text-center animate-pulse" style={{ fontFamily: 'monospace' }}>
+              <div className="flex flex-col items-center justify-center h-full py-4 sm:py-8 gap-4 sm:gap-8">
+                <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#ff2a2a] tracking-widest drop-shadow-[0_0_15px_rgba(255,42,42,0.8)] text-center animate-pulse" style={{ fontFamily: 'monospace' }}>
                   TIME&apos;S UP
                 </h1>
                 
                 {!isAlarmMuted && (
                   <button 
                     onClick={() => setIsAlarmMuted(true)}
-                    className="relative z-40 flex items-center gap-2 bg-[#ff2a2a]/20 hover:bg-[#ff2a2a]/40 text-[#ff2a2a] border border-[#ff2a2a]/50 px-6 py-2 rounded-full font-bold tracking-widest transition-colors shadow-[0_0_15px_rgba(255,42,42,0.3)]"
+                    className="relative z-40 flex items-center gap-1.5 sm:gap-2 bg-[#ff2a2a]/20 hover:bg-[#ff2a2a]/40 text-[#ff2a2a] border border-[#ff2a2a]/50 px-3 py-1.5 sm:px-6 sm:py-2 rounded-full text-xs sm:text-base font-bold tracking-widest transition-colors shadow-[0_0_15px_rgba(255,42,42,0.3)]"
                   >
-                    <BellOff size={18} />
-                    STOP ALARM
+                    <BellOff size={14} className="sm:w-[18px] sm:h-[18px]" />
+                    STOP
                   </button>
                 )}
               </div>
             ) : (
-              <div className="flex flex-wrap justify-center items-center gap-1 sm:gap-3 md:gap-4 relative z-10">
+              <div className="flex flex-wrap justify-center items-center gap-1 sm:gap-2 md:gap-3 relative z-10">
                 <ClockComponent digit={timeLeft.days} label="Days" />
                 
                 {/* Colon Separator */}
