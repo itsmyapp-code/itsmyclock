@@ -62,37 +62,38 @@ export default function FlipUnit({ digit, label }: FlipUnitProps) {
             {formattedPrevious}
           </span>
         </div>
-
+        {/* The Flap that animates */}
+        <AnimatePresence mode="popLayout">
+          {formattedCurrent !== formattedPrevious && (
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.6 }}
-              transition={{ duration: duration }}
-              className="absolute inset-0 bg-black"
-            />
-          </motion.div>
-        </AnimatePresence>
+              key={formattedCurrent} // Key forces a new element to mount and animate
+              className="absolute top-0 left-0 w-full h-full pointer-events-none transform-style-3d z-20"
+            >
+              {/* Top half flipping down */}
+              <motion.div
+                className="absolute top-0 left-0 w-full h-1/2 overflow-hidden bg-[#222] rounded-t-lg flex justify-center items-end pb-[1px] origin-bottom backface-hidden shadow-[inset_0_-5px_10px_rgba(0,0,0,0.5)] border-b border-black/50"
+                initial={{ rotateX: 0 }}
+                animate={{ rotateX: -90 }}
+                transition={{ duration: duration / 2, ease: "easeIn" }}
+              >
+                <span className={cn("font-bold text-white leading-none translate-y-1/2 drop-shadow-md", textSizeClass)}>
+                  {formattedPrevious}
+                </span>
+              </motion.div>
 
-        {/* Bottom Flap (Flips down from hidden to cover Static Bottom) */}
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={formattedCurrent + "bottom"}
-            initial={{ rotateX: 90 }}
-            animate={{ rotateX: 0 }}
-            transition={{ duration: duration, ease: "easeOut", delay: duration }}
-            style={{ transformOrigin: "top" }}
-            className="absolute bottom-0 left-0 w-full h-1/2 overflow-hidden bg-[#222] rounded-b-xl flex justify-center items-start pt-[1px] backface-hidden transform-style-3d z-20 border-t border-white/5"
-          >
-            <span className={cn("text-white font-bold leading-none -translate-y-1/2", textSizeClass)}>
-              {formattedCurrent}
-            </span>
-            {/* Shadow Overlay */}
-            <motion.div
-              initial={{ opacity: 0.6 }}
-              animate={{ opacity: 0 }}
-              transition={{ duration: duration, delay: duration }}
-              className="absolute inset-0 bg-black"
-            />
-          </motion.div>
+              {/* Bottom half flipping down (revealed after top half reaches 90deg) */}
+              <motion.div
+                className="absolute bottom-0 left-0 w-full h-1/2 overflow-hidden bg-[#1a1a1a] rounded-b-lg flex justify-center items-start pt-[1px] origin-top backface-hidden shadow-[inset_0_5px_10px_rgba(0,0,0,0.5)] border-t border-white/10"
+                initial={{ rotateX: 90 }}
+                animate={{ rotateX: 0 }}
+                transition={{ duration: duration / 2, ease: "easeOut", delay: duration / 2 }}
+              >
+                <span className={cn("font-bold text-gray-200 leading-none -translate-y-1/2 drop-shadow-md", textSizeClass)}>
+                  {formattedCurrent}
+                </span>
+              </motion.div>
+            </motion.div>
+          )}
         </AnimatePresence>
 
         {/* Horizontal Hinge Line */}
